@@ -36,7 +36,7 @@ echo "" | tee -a "$LOG_FILE"
 # Download model if not exists
 if [ ! -d "$MODEL_DIR" ]; then
     echo "Downloading CheMM-R1 model..." | tee -a "$LOG_FILE"
-    huggingface-cli download --local-dir "$MODEL_DIR" --repo-id anonymous1735/CheMM-R1 | tee -a "$LOG_FILE"
+    huggingface-cli download anonymous1735/CheMM-R1 --local-dir "$MODEL_DIR" | tee -a "$LOG_FILE"
 else
     echo "Model directory already exists: $MODEL_DIR" | tee -a "$LOG_FILE"
 fi
