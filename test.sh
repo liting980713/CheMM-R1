@@ -62,9 +62,9 @@ fi
 
 # Check if conda environment exists and activate it
 if command -v conda &> /dev/null; then
-    echo "Activating conda environment 'grpo'..." | tee -a "$LOG_FILE"
+    echo "Activating conda environment 'swift'..." | tee -a "$LOG_FILE"
     eval "$(conda shell.bash hook)"
-    conda activate swift 2>/dev/null || echo "Warning: Could not activate 'grpo' environment. Continuing with current environment." | tee -a "$LOG_FILE"
+    conda activate swift 2>/dev/null || echo "Warning: Could not activate 'swift' environment. Continuing with current environment." | tee -a "$LOG_FILE"
 else
     echo "Warning: conda not found. Continuing with current environment." | tee -a "$LOG_FILE"
 fi
@@ -98,4 +98,4 @@ echo "Inference completed at: $(date)" | tee -a "$LOG_FILE"
 echo "Results saved to: $RESULT_PATH" | tee -a "$LOG_FILE"
 echo "" | tee -a "$LOG_FILE"
 echo "To run evaluation, execute:" | tee -a "$LOG_FILE"
-echo "  python3 evaluate.py $RESULT_PATH" | tee -a "$LOG_FILE"
+echo "  python -m chemm_eval $RESULT_PATH" | tee -a "$LOG_FILE"

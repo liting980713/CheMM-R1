@@ -49,8 +49,6 @@ logs/
 
 # Results
 results/
-*.jsonl
-*.txt
 
 # Temporary files
 *.tmp

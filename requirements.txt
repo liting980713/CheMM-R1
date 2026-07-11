@@ -1,0 +1,7 @@
+# Evaluation dependencies (sufficient for `python -m chemm_eval`).
+# For the full inference stack (ms-swift, torch, vllm, flash-attention),
+# see setup.sh.
+nltk
+numpy
+rapidfuzz
+scikit-learn

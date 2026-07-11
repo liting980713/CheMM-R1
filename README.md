@@ -1,242 +1,189 @@
-# CheMM-R1 Evaluation
+# CheMM-R1: Enhancing Chemical Structure Recognition and Elucidation with Reasoning Multimodal Large Language Models
 
-Evaluation framework for CheMM-R1, a multimodal chemistry model for chemical structure understanding and analysis.
+[![Paper](https://img.shields.io/badge/ACL%202026-Findings-b31b1b.svg)](https://aclanthology.org/2026.findings-acl.1341/)
+[![Model](https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Model-yellow)](https://huggingface.co/anonymous1735/CheMM-R1)
+[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Dataset-yellow)](https://huggingface.co/datasets/anonymous1735/CheMM-Bench)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+
+Official evaluation code for the paper **[CheMM-R1: Enhancing Chemical Structure Recognition and Elucidation with Reasoning Multimodal Large Language Models](https://aclanthology.org/2026.findings-acl.1341/)** (Findings of ACL 2026).
+
+> **CheMM-R1** is a chemistry-specialized reasoning multimodal large language model trained with **CheMMGRPO**, a reinforcement learning approach using domain-specific reward functions for chemical validity, structural accuracy, format compliance, and factual correctness. It is evaluated on **CheMM-Bench**, a benchmark of chemical reasoning tasks spanning molecular structure recognition, SMILES generation, spectral analysis, and IUPAC nomenclature.
 
 ## Overview
 
-This repository provides automated evaluation tools for CheMM-R1 model performance on chemistry tasks including:
-- BLEU score evaluation for text generation
-- Fuzzy matching for molecular answers
-- Molecule answer evaluation (exact matching)
-- Molecule SMILES evaluation
+This repository provides:
 
-## Requirements
+- **`chemm_eval`** — a Python package implementing the evaluation suite used in the paper:
 
-- Python 3.10
-- CUDA-compatible GPU (recommended)
-- Conda (recommended for environment management)
+  | Metric | Description |
+  |---|---|
+  | `bleu` | Corpus-level BLEU-1 over generated answers |
+  | `fuzzy` | RapidFuzz similarity with exact/fuzzy match accuracy (default threshold: 90%) |
+  | `answer` | Exact answer matching (accuracy, precision, recall, F1) |
+  | `smiles` | Joint answer + SMILES exact matching (accuracy, precision, recall, F1) |
+
+- **`test.sh`** — an end-to-end inference pipeline that downloads the CheMM-R1 checkpoint and the CheMM-Bench test set from HuggingFace and runs inference with [ms-swift](https://github.com/modelscope/ms-swift).
 
 ## Installation
 
-### 1. Clone the repository
+### Evaluation only
+
+The evaluation suite is lightweight and has no GPU requirements:
 
 ```bash
 git clone <repository-url>
 cd CheMM-R1-Eval
+pip install -e .
 ```
 
-### 2. Set up the environment
+### Full inference stack
+
+Reproducing model predictions requires a CUDA-compatible GPU (16 GB+ VRAM recommended):
 
 ```bash
-# Create and activate conda environment
 conda create -n swift python=3.10
 conda activate swift
-
-# Run setup script
-bash setup.sh
-```
-
-Or install dependencies manually:
-
-```bash
-pip install -r requirements.txt
-```
-
-### 3. Install Flash Attention (If not installed already)
-
-```bash
-git clone https://github.com/Dao-AILab/flash-attention.git
-cd flash-attention
-python setup.py install
-cd ..
+bash setup.sh   # installs ms-swift, torch, vllm, flash-attention, etc.
 ```
 
 ## Quick Start
 
-### 1. Download model and dataset, run inference
+### 1. Run inference
 
 ```bash
 bash test.sh
 ```
 
-This script will:
-- Download the CheMM-R1 model from HuggingFace
-- Download the CheMM-Bench dataset
-- Extract test data automatically
-- Run inference and save results to `results/chemm-r1-results.jsonl`
+This downloads the [CheMM-R1 model](https://huggingface.co/anonymous1735/CheMM-R1) and the [CheMM-Bench dataset](https://huggingface.co/datasets/anonymous1735/CheMM-Bench), extracts the test data, and writes predictions to `results/chemm-r1-results.jsonl`.
 
-### 2. Run evaluation
+Common configuration via environment variables:
 
 ```bash
-python3 evaluate.py results/chemm-r1-results.jsonl
+CUDA_VISIBLE_DEVICES=1 bash test.sh                 # select GPU
+VAL_DATASET=data/custom_test.jsonl bash test.sh     # custom dataset
 ```
-
-Results will be saved to `results/evaluation_results_YYYYMMDD_HHMMSS.txt`
-
-## Usage
-
-### Running Inference
-
-**Basic usage:**
-```bash
-bash test.sh
-```
-
-**Custom configuration:**
-```bash
-# Use custom GPU
-CUDA_VISIBLE_DEVICES=2 bash test.sh
-
-# Use custom dataset
-VAL_DATASET=data/custom_test.jsonl bash test.sh
-
-# Combine multiple options
-CUDA_VISIBLE_DEVICES=1 VAL_DATASET=data/my_test.jsonl bash test.sh
-```
-
-### Running Evaluation
-
-**Basic usage (default ground truth: data/test.jsonl):**
-```bash
-python3 evaluate.py <predictions_file>
-```
-
-**Custom ground truth file:**
-```bash
-python3 evaluate.py <predictions_file> --ground-truth <ground_truth_file>
-```
-
-**Example:**
-```bash
-python3 evaluate.py results/chemm-r1-results.jsonl --ground-truth data/test.jsonl
-```
-
-### Individual Evaluation Scripts
-
-You can also run individual evaluation metrics:
-
-```bash
-# BLEU score evaluation
-python3 evaluate_bleu_score.py data/test.jsonl results/predictions.jsonl
-
-# Fuzzy matching evaluation
-python3 evaluate_fuzzy_answers.py data/test.jsonl results/predictions.jsonl
-
-# Molecule answer evaluation
-python3 evaluate_molecule_answers.py data/test.jsonl results/predictions.jsonl
-
-# Molecule SMILES evaluation
-python3 evaluate_molecule_smiles.py data/test.jsonl results/predictions.jsonl
-```
-
-## Project Structure
-
-```
-CheMM-R1-Eval/
-├── README.md                          # This file
-├── requirements.txt                   # Python dependencies
-├── setup.sh                          # Environment setup script
-├── test.sh                           # Model download and inference script
-├── evaluate.py                       # Main evaluation orchestrator
-├── evaluate_bleu_score.py           # BLEU score evaluation
-├── evaluate_fuzzy_answers.py        # Fuzzy matching evaluation
-├── evaluate_molecule_answers.py     # Molecule answer evaluation
-├── evaluate_molecule_smiles.py      # Molecule SMILES evaluation
-├── model/                           # Downloaded model (created by test.sh)
-├── data/                            # Downloaded dataset (created by test.sh)
-│   ├── test.jsonl                  # Ground truth test data
-│   └── test_data/                  # Extracted test images/data
-├── logs/                            # Inference logs (created by test.sh)
-└── results/                         # Inference and evaluation results
-    ├── chemm-r1-results.jsonl      # Model predictions
-    └── evaluation_results_*.txt     # Evaluation results
-```
-
-## Evaluation Metrics
-
-### 1. BLEU Score
-Measures text generation quality using BLEU-1 score for generated chemical descriptions.
-
-### 2. Fuzzy Matching
-Uses RapidFuzz to calculate similarity scores between predicted and ground truth answers. Reports:
-- Mean/median fuzzy scores
-- Exact match accuracy
-- Fuzzy match accuracy (threshold: 90%)
-
-### 3. Molecule Answer Evaluation
-Exact string matching for molecule-related answers. Reports:
-- Accuracy
-- Precision
-- Recall
-- F1-score
-
-### 4. Molecule SMILES Evaluation
-Evaluates both molecular structure answers and SMILES notation. Reports:
-- Accuracy
-- Precision
-- Recall
-- F1-score
-
-## Configuration Options
-
-### test.sh Environment Variables
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `VAL_DATASET` | `data/test.jsonl` | Path to validation dataset |
+| `VAL_DATASET` | `data/test.jsonl` | Validation dataset |
 | `RESULT_PATH` | `results/chemm-r1-results.jsonl` | Output path for predictions |
 | `CUDA_VISIBLE_DEVICES` | `0` | GPU device ID |
 | `MAX_PIXELS` | `262144` | Maximum pixels for image processing |
 | `MAX_NEW_TOKENS` | `4096` | Maximum tokens to generate |
 | `WRITE_BATCH_SIZE` | `100` | Batch size for writing results |
 
-### evaluate.py Arguments
+### 2. Run evaluation
 
 ```bash
-python3 evaluate.py [-h] [--ground-truth GROUND_TRUTH] predictions_file
+python -m chemm_eval results/chemm-r1-results.jsonl
+```
 
-positional arguments:
-  predictions_file      Path to predictions JSONL file
+or, after `pip install -e .`, use the console script:
 
-optional arguments:
-  -h, --help           Show help message and exit
-  --ground-truth PATH  Path to ground truth file (default: data/test.jsonl)
+```bash
+chemm-eval results/chemm-r1-results.jsonl
+```
+
+A timestamped report is written to `results/evaluation_results_<timestamp>.txt`.
+
+**Options:**
+
+```text
+usage: chemm-eval [-h] [--ground-truth GROUND_TRUTH] [--metrics METRIC [METRIC ...]]
+                  [--fuzzy-threshold FUZZY_THRESHOLD] [--output-dir OUTPUT_DIR]
+                  [--json] [--version]
+                  predictions_file
+```
+
+```bash
+# Custom ground truth
+chemm-eval results/predictions.jsonl --ground-truth data/test.jsonl
+
+# Run a subset of metrics
+chemm-eval results/predictions.jsonl --metrics bleu fuzzy
+
+# Also save machine-readable results
+chemm-eval results/predictions.jsonl --json
+```
+
+The package can also be used programmatically:
+
+```python
+from chemm_eval import load_ground_truth, load_predictions
+from chemm_eval.metrics import bleu, fuzzy, exact_match, smiles
+
+gt = load_ground_truth("data/test.jsonl")
+preds = load_predictions("results/chemm-r1-results.jsonl")
+
+print(fuzzy.evaluate(gt, preds, threshold=90.0))
+print(smiles.evaluate(gt, preds))
+```
+
+## Repository Structure
+
+```
+CheMM-R1-Eval/
+├── chemm_eval/               # Evaluation package
+│   ├── cli.py                # Command-line interface (python -m chemm_eval)
+│   ├── data.py               # JSONL loading and <answer>/<smiles> parsing
+│   └── metrics/
+│       ├── bleu.py           # BLEU-1
+│       ├── fuzzy.py          # RapidFuzz fuzzy matching
+│       ├── exact_match.py    # Exact answer matching
+│       └── smiles.py         # Joint answer + SMILES matching
+├── setup.sh                  # Inference environment setup
+├── test.sh                   # Model/dataset download + inference
+├── pyproject.toml            # Package metadata
+├── requirements.txt          # Evaluation dependencies
+├── model/                    # CheMM-R1 checkpoint (downloaded by test.sh)
+├── data/                     # CheMM-Bench dataset (downloaded by test.sh)
+└── results/                  # Predictions and evaluation reports
 ```
 
 ## Data Format
 
-### Input Format (Ground Truth)
+**Ground truth** (`data/test.jsonl`) — one JSON object per line:
 
 ```json
 {
   "images": ["path/to/image.png"],
   "conversations": [
     {"from": "human", "value": "Question text"},
-    {"from": "gpt", "value": "Ground truth <answer>answer text</answer> <smiles>SMILES_string</smiles>"}
+    {"from": "gpt", "value": "... <answer>answer text</answer> <smiles>SMILES_string</smiles>"}
   ]
 }
 ```
 
-### Output Format (Predictions)
+**Predictions** (ms-swift inference output):
 
 ```json
 {
   "images": [{"path": "path/to/image.png"}],
-  "response": "Model response <answer>predicted answer</answer> <smiles>predicted_SMILES</smiles>"
+  "response": "... <answer>predicted answer</answer> <smiles>predicted_SMILES</smiles>"
 }
 ```
 
-## Troubleshooting
+Predictions are aligned with ground truth by image path; answers and SMILES strings are extracted from the `<answer>` and `<smiles>` tags.
 
-### CUDA Out of Memory
-- Reduce `MAX_PIXELS` or `WRITE_BATCH_SIZE`
-- Use a GPU with more memory
-- Process smaller batches
+## Citation
 
-### Conda Environment Not Found
-The script will continue with the current environment if `swift` conda environment is not found.
+If you use CheMM-R1, CheMM-Bench, or this evaluation suite in your research, please cite:
+
+```bibtex
+@inproceedings{huang-etal-2026-chemm,
+    title = "{C}he{MM}-R1: Enhancing Chemical Structure Recognition and Elucidation with Reasoning Multimodal Large Language Models",
+    author = "Huang, Liting and Zhang, Zhihao and Wang, Shoujin",
+    booktitle = "Findings of the {A}ssociation for {C}omputational {L}inguistics: {ACL} 2026",
+    month = jul,
+    year = "2026",
+    address = "San Diego, California, United States",
+    publisher = "Association for Computational Linguistics",
+    pages = "26902--26921",
+    doi = "10.18653/v1/2026.findings-acl.1341"
+}
+```
 
 ## License
 
-This project is licensed under the MIT License - see LICENSE for details.
-
+This project is licensed under the MIT License — see [LICENSE](LICENSE) for details. The CheMM-Bench dataset is released under CC-BY-4.0.
