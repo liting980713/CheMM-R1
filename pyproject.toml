@@ -29,8 +29,8 @@ dependencies = [
 
 [project.urls]
 Paper = "https://aclanthology.org/2026.findings-acl.1341/"
-Model = "https://huggingface.co/anonymous1735/CheMM-R1"
-Dataset = "https://huggingface.co/datasets/anonymous1735/CheMM-Bench"
+Model = "https://huggingface.co/zzha6204/CheMM-R1"
+Dataset = "https://huggingface.co/datasets/zzha6204/CheMM-Bench"
 
 [project.scripts]
 chemm-eval = "chemm_eval.cli:main"

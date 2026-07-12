@@ -19,7 +19,7 @@ The model is automatically downloaded when you run `test.sh`:
 bash test.sh
 
 # Manual download
-huggingface-cli download --local-dir model --repo-id anonymous1735/CheMM-R1
+huggingface-cli download --local-dir model --repo-id zzha6204/CheMM-R1
 ```
 
 ## Model Architecture
@@ -133,7 +133,7 @@ CheMM-R1 achieves strong performance on CheMM-Bench:
 
 ## Model Source
 
-- **HuggingFace Repository**: [anonymous1735/CheMM-R1](https://huggingface.co/anonymous1735/CheMM-R1)
+- **HuggingFace Repository**: [zzha6204/CheMM-R1](https://huggingface.co/zzha6204/CheMM-R1)
 - **License**: MIT
 - **Base Model**: Qwen2.5-VL-3B
 
@@ -155,7 +155,7 @@ CheMM-R1 achieves strong performance on CheMM-Bench:
 
 Make sure the model is downloaded:
 ```bash
-huggingface-cli download --local-dir model --repo-id anonymous1735/CheMM-R1
+huggingface-cli download --local-dir model --repo-id zzha6204/CheMM-R1
 ```
 
 ## Notes

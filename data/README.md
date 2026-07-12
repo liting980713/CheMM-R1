@@ -33,7 +33,7 @@ The dataset is automatically downloaded from HuggingFace Hub:
 bash test.sh
 
 # Manual download
-hf download anonymous1735/CheMM-Bench --local-dir data --repo-type dataset
+hf download zzha6204/CheMM-Bench --local-dir data --repo-type dataset
 ```
 
 After download, `test_data.zip` will be automatically extracted to `test_data/` folder.
@@ -109,8 +109,12 @@ The CheMM-Bench dataset includes:
 
 ## Dataset Source
 
-- **HuggingFace Repository**: [anonymous1735/CheMM-Bench](https://huggingface.co/datasets/anonymous1735/CheMM-Bench)
+- **HuggingFace Repository**: [zzha6204/CheMM-Bench](https://huggingface.co/datasets/zzha6204/CheMM-Bench)
 - **License**: CC-BY-4.0
+
+## Training Data
+
+The CheMM training data used to train CheMM-R1 — covering 48,500 reasoning steps across four chemical tasks — is released under the same HuggingFace account: [zzha6204](https://huggingface.co/zzha6204).
 
 ## Notes
 

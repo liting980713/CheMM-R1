@@ -1,8 +1,8 @@
 # CheMM-R1: Enhancing Chemical Structure Recognition and Elucidation with Reasoning Multimodal Large Language Models
 
 [![Paper](https://img.shields.io/badge/ACL%202026-Findings-b31b1b.svg)](https://aclanthology.org/2026.findings-acl.1341/)
-[![Model](https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Model-yellow)](https://huggingface.co/anonymous1735/CheMM-R1)
-[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Dataset-yellow)](https://huggingface.co/datasets/anonymous1735/CheMM-Bench)
+[![Model](https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Model-yellow)](https://huggingface.co/zzha6204/CheMM-R1)
+[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Dataset-yellow)](https://huggingface.co/datasets/zzha6204/CheMM-Bench)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 
@@ -55,7 +55,7 @@ bash setup.sh   # installs ms-swift, torch, vllm, flash-attention, etc.
 bash test.sh
 ```
 
-This downloads the [CheMM-R1 model](https://huggingface.co/anonymous1735/CheMM-R1) and the [CheMM-Bench dataset](https://huggingface.co/datasets/anonymous1735/CheMM-Bench), extracts the test data, and writes predictions to `results/chemm-r1-results.jsonl`.
+This downloads the [CheMM-R1 model](https://huggingface.co/zzha6204/CheMM-R1) and the [CheMM-Bench dataset](https://huggingface.co/datasets/zzha6204/CheMM-Bench), extracts the test data, and writes predictions to `results/chemm-r1-results.jsonl`.
 
 Common configuration via environment variables:
 

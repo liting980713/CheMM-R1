@@ -36,7 +36,7 @@ echo "" | tee -a "$LOG_FILE"
 # Download model if not exists
 if [ ! -d "$MODEL_DIR" ]; then
     echo "Downloading CheMM-R1 model..." | tee -a "$LOG_FILE"
-    huggingface-cli download anonymous1735/CheMM-R1 --local-dir "$MODEL_DIR" | tee -a "$LOG_FILE"
+    huggingface-cli download zzha6204/CheMM-R1 --local-dir "$MODEL_DIR" | tee -a "$LOG_FILE"
 else
     echo "Model directory already exists: $MODEL_DIR" | tee -a "$LOG_FILE"
 fi
@@ -44,7 +44,7 @@ fi
 # Download dataset if not exists
 if [ ! -d "$DATA_DIR" ]; then
     echo "Downloading CheMM-Bench dataset..." | tee -a "$LOG_FILE"
-    hf download anonymous1735/CheMM-Bench --local-dir "$DATA_DIR" --repo-type dataset | tee -a "$LOG_FILE"
+    hf download zzha6204/CheMM-Bench --local-dir "$DATA_DIR" --repo-type dataset | tee -a "$LOG_FILE"
 else
     echo "Data directory already exists: $DATA_DIR" | tee -a "$LOG_FILE"
 fi
