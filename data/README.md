@@ -114,7 +114,7 @@ The CheMM-Bench dataset includes:
 
 ## Training Data
 
-The CheMM training data used to train CheMM-R1 — covering 48,500 reasoning steps across four chemical tasks — is released under the same HuggingFace account: [zzha6204](https://huggingface.co/zzha6204).
+The CheMM training data used to train CheMM-R1 — covering 48,500 reasoning steps across four chemical tasks — is released at [zzha6204/CheMM-Train](https://huggingface.co/datasets/zzha6204/CheMM-Train).
 
 ## Notes
 
