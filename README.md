@@ -131,9 +131,9 @@ CheMM-R1-Eval/
 │       ├── bleu.py           # BLEU-1
 │       ├── fuzzy.py          # RapidFuzz fuzzy matching
 │       ├── exact_match.py    # Exact answer matching
-│       └── smiles.py         # Joint answer + SMILES matching
+│       └── smiles.py         # Joint answer and SMILES matching
 ├── setup.sh                  # Inference environment setup
-├── test.sh                   # Model/dataset download + inference
+├── test.sh                   # Model/dataset download and inference
 ├── pyproject.toml            # Package metadata
 ├── requirements.txt          # Evaluation dependencies
 ├── model/                    # CheMM-R1 checkpoint (downloaded by test.sh)
